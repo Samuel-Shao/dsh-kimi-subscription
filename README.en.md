@@ -21,6 +21,8 @@ Use Kimi models, web search, and usage information inside DeepSeek Harness witho
 
 </div>
 
+> **This repository is a fork adapted for DSH 0.3.0.** It is based on [BaronCyrus/dsh-kimi-subscription](https://github.com/BaronCyrus/dsh-kimi-subscription) v1.6.1 and widens the declared compatibility to DSH `0.3.0-rc.5`, with matching pi-ai `1.9.0`, Cordis `4.2.1`, and React 19 declarations (see [compatibility.json](compatibility.json)). The upstream npm 1.6.1 does not contain these changes and is rejected by 0.3.0's compatibility gate. This fork is not published to npm or GitHub Releases yet: on the **Plugins → Add plugin** page, enter the absolute path of a local checkout or this repository's address. Version pins and Release links below refer to upstream releases.
+
 ## Features
 
 | Capability | What it does |

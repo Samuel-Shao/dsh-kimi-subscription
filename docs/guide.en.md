@@ -6,7 +6,9 @@ This guide expands installation, access, search, and troubleshooting details. St
 
 ## Installation and compatibility
 
-The repository declares a DSH peer range of `>=0.1.1-rc.2 <0.3.0-0`. Recorded versions, dependencies, and validation scope are in [compatibility.json](../compatibility.json) and [package.json](../package.json). A declared range does not mean every version has passed complete GUI, sign-in, and live-model checks.
+The repository declares a DSH peer range of `>=0.1.1-rc.2 <0.4.0-0`. Recorded versions, dependencies, and validation scope are in [compatibility.json](../compatibility.json) and [package.json](../package.json). A declared range does not mean every version has passed complete GUI, sign-in, and live-model checks.
+
+**This repository is a fork adapted for DSH 0.3.0** ([Samuel-Shao/dsh-kimi-subscription](https://github.com/Samuel-Shao/dsh-kimi-subscription)). Version pins and GitHub Releases archives mentioned below refer to upstream 1.6.1; this fork is not published to npm or Releases yet, so enter the absolute path of a local checkout or this repository's address on the Plugins page. The 0.3.0-rc.5 validation record is in `compatibility.json`.
 
 **Desktop application (the only supported way):** open the app's **Plugins** page, click **Add plugin**, enter `dsh-kimi-subscription` as the **package name or address**, choose the **official** install source, then click **Install**. The same field also accepts a GitHub repository address or an absolute path to a local plugin directory.
 
@@ -40,7 +42,7 @@ DSH Host's credential service manages API keys and OAuth credentials. OAuth supp
 
 ## Models and subscription access
 
-The catalog comes from DSH's pi-ai Kimi Code provider. Both tested versions, `1.1.0` and `1.3.0`, include `k3`, `k3-256k`, `kimi-for-coding`, and `kimi-for-coding-highspeed`.
+The catalog comes from DSH's pi-ai Kimi Code provider. All three tested versions, `1.1.0`, `1.3.0`, and `1.9.0`, include `k3`, `k3-256k`, `kimi-for-coding`, and `kimi-for-coding-highspeed`. `1.9.0` (DSH 0.3.0) already lists `k3.1-pro` and `k3.1-pro-highspeed` with their own pricing, so the plugin keeps those upstream entries instead of filling them in.
 
 Following the [Kimi Code model documentation](https://www.kimi.com/code/docs/en/kimi-code/models.html), the plugin fills in missing entries for **Kimi K3.2 Flash** (`k3.2-flash`), **Kimi K3.1 Pro** (`k3.1-pro`), and **Kimi K3.1 Pro Highspeed** (`k3.1-pro-highspeed`) ahead of `k3`. All three support up to `1048576` tokens of context and require thinking. Choose `low`, `high`, or `max`, or leave the effort unset for Kimi's default of `high`. Kimi recommends starting a new session when switching models.
 

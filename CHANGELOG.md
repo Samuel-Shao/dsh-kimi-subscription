@@ -1,5 +1,15 @@
 # Changelog
 
+## Fork — DSH 0.3.0-rc.5 (2026-12-25)
+
+Fork adaptation of upstream 1.6.1; not a new npm release.
+
+- Allow DSH 0.3.0: declare `@deepseek-ai/dsh-*` peers as `>=0.1.1-rc.2 <0.4.0-0`, and add cordis `4.2.1`, schemastery `3.20.1`, pi-ai `1.9.0` and React 19 to the existing ranges. `compatibility.json` records 0.3.0-rc.5 with pi-ai 1.9.0.
+- Add a DSH 0.3.0-rc.5 host fixture and `pnpm run test:dsh-0.3.0`; `pnpm run test` now runs all four host lines. No source under `src/` changed: the plugin's own code already runs on 0.3 once the compatibility gate is open.
+- Adapt the offline tests to DSH 0.3 APIs: `Session.create` is gone, so the retry tests build a session through `ctx.sessionData.create()` and `Session.fromData(data, { mode: 'create' })`. pi-ai 1.9.0 lists k3.1-pro and k3.1-pro-highspeed with its own pricing, so the plugin keeps those entries untouched. 0.3.0 also uses the 768 KiB per-image budget.
+- Make the suite runnable on Windows: junctions for the linked-checkout fixture, canonical path separators in the search-composition fake filesystem.
+- Verified offline: the installed app's own `evaluatePluginCompatibility()` reports the updated manifest compatible with 0.3.0-rc.5 (and the 1.6.1 manifest incompatible on all 13 DSH peers); 159 tests pass on each of 0.2.1-rc.5, 0.2.2-rc.1, 0.2.3-alpha.2 and 0.3.0-rc.5 (636 total), plus the build and packed tarball. No live model call, credential read, or desktop GUI run; the built `lib/` output is unchanged.
+
 ## 1.6.1 — 2026-12-25
 
 - Show monthly quota in Settings and as `mo` beside the composer when Kimi Code reports it ([#9](https://github.com/BaronCyrus/dsh-kimi-subscription/pull/9)). Read five-hour, weekly, and monthly ratios from `usages` alongside the existing counts.

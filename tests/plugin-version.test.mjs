@@ -40,7 +40,8 @@ async function linkInstall(root, version = '0.3.3') {
   })
   const modules = join(root, 'profiles', 'web', 'node_modules')
   await mkdir(modules, { recursive: true })
-  await symlink(checkout, join(modules, PACKAGE_NAME), 'dir')
+  // Windows allows directory junctions without the symlink privilege.
+  await symlink(checkout, join(modules, PACKAGE_NAME), process.platform === 'win32' ? 'junction' : 'dir')
   return pathToFileURL(join(checkout, 'package.json'))
 }
 

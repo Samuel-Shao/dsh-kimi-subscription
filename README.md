@@ -21,6 +21,8 @@
 
 </div>
 
+> **本仓库是适配 DSH 0.3.0 的 fork。** 基于 [BaronCyrus/dsh-kimi-subscription](https://github.com/BaronCyrus/dsh-kimi-subscription) v1.6.1，把 DSH peer 范围扩展到 `0.3.0-rc.5`，并同步声明 pi-ai `1.9.0`、Cordis `4.2.1` 和 React 19（见 [compatibility.json](compatibility.json)）。上游 npm 上的 1.6.1 不含这些改动，装在 0.3.0 上会被兼容检查拒绝。本 fork 尚未发布到 npm 或 GitHub Releases：请在**插件 → 添加插件**里填本机检出目录的绝对路径，或填本仓库地址。下文安装步骤中的 npm 版本号和 Release 链接指上游发布版。
+
 ## 功能
 
 | 能力 | 使用体验 |

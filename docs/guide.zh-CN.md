@@ -6,7 +6,9 @@
 
 ## 安装与兼容性
 
-本仓库的 DSH peer 声明为 `>=0.1.1-rc.2 <0.3.0-0`；已记录的验证版本、依赖版本与验证范围见 [compatibility.json](../compatibility.json) 和 [package.json](../package.json)。兼容范围不代表其中每个版本都经过完整 GUI、登录和真实模型调用验证。
+本仓库的 DSH peer 声明为 `>=0.1.1-rc.2 <0.4.0-0`；已记录的验证版本、依赖版本与验证范围见 [compatibility.json](../compatibility.json) 和 [package.json](../package.json)。兼容范围不代表其中每个版本都经过完整 GUI、登录和真实模型调用验证。
+
+**本仓库是适配 DSH 0.3.0 的 fork**（[Samuel-Shao/dsh-kimi-subscription](https://github.com/Samuel-Shao/dsh-kimi-subscription)）。下文命令里的 npm 包版本和 GitHub Releases 归档指上游发布版 1.6.1；本 fork 尚未发布到 npm 或 Releases，请在插件页填本机检出目录的绝对路径或本仓库地址。0.3.0-rc.5 的验证记录见 `compatibility.json`。
 
 **桌面应用（唯一支持的方式）：** 打开桌面应用的**插件**页，点击**添加插件**，在**包名或地址**中填入 `dsh-kimi-subscription`，在**安装源**中选择**官方源**，然后点击**安装**。同一个输入框也接受 GitHub 仓库地址和本机插件目录的绝对路径。
 
@@ -38,7 +40,7 @@ API Key 和 OAuth 凭据由 DSH Host 的凭据服务管理。OAuth 支持自动�
 
 ## 模型与订阅权限
 
-模型目录来自 DSH 使用的 pi-ai Kimi Code provider。仓库测试的 pi-ai `1.1.0` 和 `1.3.0` 均包含 `k3`、`k3-256k`、`kimi-for-coding` 和 `kimi-for-coding-highspeed`。
+模型目录来自 DSH 使用的 pi-ai Kimi Code provider。仓库测试的 pi-ai `1.1.0`、`1.3.0` 和 `1.9.0` 均包含 `k3`、`k3-256k`、`kimi-for-coding` 和 `kimi-for-coding-highspeed`。`1.9.0`（DSH 0.3.0）已自带 `k3.1-pro` 和 `k3.1-pro-highspeed` 及其定价，插件保留上游条目，不再补齐这两个模型。
 
 插件按 [Kimi Code 模型文档](https://www.kimi.com/code/docs/kimi-code/models.html) 在 `k3` 前依次补齐 **Kimi K3.2 Flash**（`k3.2-flash`）、**Kimi K3.1 Pro**（`k3.1-pro`）和 **Kimi K3.1 Pro Highspeed**（`k3.1-pro-highspeed`）。这三个模型的上下文上限为 `1048576`，思考档位可选 `low`、`high`、`max`。不选时由 Kimi 默认使用 `high`，不支持关闭思考。建议切换模型时新建会话。
 

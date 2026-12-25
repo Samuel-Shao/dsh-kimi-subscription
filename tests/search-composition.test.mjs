@@ -6,13 +6,16 @@ import { createKimiSearchComposition, stripSearchPatchBlock } from '../src/searc
 const HEADER = '# Your patch layer for this dsh profile, applied after every bundle layer:\n# a top-level YAML array of loader patch entries (id-targeted config\n# overrides, disables, and insert lists; `!!js` expressions allowed).\n[]\n'
 
 function fakeFs(initial = {}) {
-  const files = new Map(Object.entries(initial))
+  // `join` produces backslashes on Windows; the fixture's paths are POSIX-style.
+  const canonical = path => path.replaceAll('\\', '/')
+  const files = new Map(Object.entries(initial).map(([path, content]) => [canonical(path), content]))
   const writes = []
   return {
     files,
     writes,
     fs: {
       async readFile(path) {
+        path = canonical(path)
         if (!files.has(path)) {
           const error = new Error('ENOENT')
           error.code = 'ENOENT'
@@ -21,10 +24,13 @@ function fakeFs(initial = {}) {
         return files.get(path)
       },
       async writeFile(path, content) {
+        path = canonical(path)
         if (!path.endsWith('.tmp')) writes.push([path, content])
         files.set(path, content)
       },
       async rename(from, to) {
+        from = canonical(from)
+        to = canonical(to)
         files.set(to, files.get(from))
         files.delete(from)
       },
